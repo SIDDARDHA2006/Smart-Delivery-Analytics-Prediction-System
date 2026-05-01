@@ -1,8 +1,18 @@
 # Smart Delivery Analytics & Prediction System
 
-This project predicts food delivery time using distance, traffic, weather, time of day, and driver experience. It uses a real delivery dataset, prepares it for machine learning, trains a Linear Regression model, and gives extra outputs such as delay risk, difficulty level, delay reasons, a what-if comparison, and a graph.
+This project predicts food delivery time using distance, traffic, weather, time of day, and courier experience. It cleans a delivery dataset, trains a Linear Regression model, evaluates prediction error, and adds readable delivery insights such as delay risk, delivery difficulty, delay reasons, what-if analysis, and a visualization.
 
-## Files Kept For Presentation
+## Project Highlights
+
+- Cleans and standardizes raw food delivery data.
+- Encodes categorical values for machine learning.
+- Trains a Linear Regression model with scikit-learn.
+- Evaluates the model using Mean Absolute Error.
+- Predicts delivery time for a sample order.
+- Explains possible delay reasons in simple language.
+- Generates a distance vs delivery time graph.
+
+## Project Structure
 
 | File | Purpose |
 | --- | --- |
@@ -14,7 +24,15 @@ This project predicts food delivery time using distance, traffic, weather, time 
 | `CODE_EXPLANATION.md` | Block-by-block explanation for viva preparation |
 | `requirements.txt` | Python libraries needed to run the project |
 
-Ignored local files: `.DS_Store`, `.venv/`, `__pycache__/`, `.ipynb_checkpoints/`, and generated `notebook_prediction_logs.csv`.
+Local environment files such as `.venv/`, `.DS_Store`, `__pycache__/`, `.ipynb_checkpoints/`, and generated notebook logs are ignored with `.gitignore`.
+
+## Tech Stack
+
+- Python
+- Pandas
+- Matplotlib
+- Scikit-learn
+- Jupyter Notebook
 
 ## Dataset Columns
 
@@ -29,7 +47,7 @@ The raw Kaggle-style file contains:
 | `Courier_Experience_yrs` | `driver_rating` | Converted into a 1 to 5 driver rating |
 | `Delivery_Time_min` | `actual_delivery_time` | Target value to predict |
 
-## Machine Learning Method
+## Machine Learning Approach
 
 The project uses `LinearRegression` from scikit-learn because the output is a continuous number: delivery time in minutes.
 
@@ -59,19 +77,34 @@ Text values are encoded into numbers before training:
 
 ## How To Run
 
-Open a terminal:
+Clone the repository and enter the project folder:
 
 ```bash
-cd "Smart Delivery Analytics & Prediction System"
+git clone https://github.com/SIDDARDHA2006/Smart-Delivery-Analytics-Prediction-System.git
+cd Smart-Delivery-Analytics-Prediction-System
 ```
 
-Install packages:
+Create and activate a virtual environment:
 
 ```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Install the required packages:
+
+```bash
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Run the notebook:
+Run the Python pipeline:
+
+```bash
+python kaggle_delivery_pipeline.py
+```
+
+To run the notebook:
 
 ```bash
 jupyter notebook
@@ -83,10 +116,17 @@ Open:
 Smart Delivery Analytics Prediction System.ipynb
 ```
 
-Run the Python pipeline:
+## Verified Script Output
 
-```bash
-python kaggle_delivery_pipeline.py
+The pipeline was tested successfully. Current model result:
+
+```text
+Mean Absolute Error : 8.56 minutes
+Predicted Time      : 74.09 minutes
+Expected Range      : 65.53 to 82.66 minutes
+Delay Risk          : High
+Difficulty          : Hard
+Delivery Category   : Slow
 ```
 
 ## Main Workflow
@@ -103,7 +143,7 @@ python kaggle_delivery_pipeline.py
 10. Add rule-based outputs such as risk, difficulty, category, and reasons.
 11. Generate the distance vs delivery time graph.
 
-## Sample Output
+## Sample Prediction Input
 
 The notebook and script use this example order:
 
@@ -117,24 +157,4 @@ sample_order = {
 }
 ```
 
-Expected output:
-
-| Output | Meaning |
-| --- | --- |
-| Predicted delivery time | Model prediction in minutes |
-| Mean Absolute Error | Average model error in minutes |
-| Expected range | Prediction plus or minus MAE |
-| Delay risk | Low, Medium, or High based on predicted time |
-| Difficulty | Easy, Medium, or Hard based on delivery conditions |
-| Delivery category | Fast, Moderate, or Slow |
-| Delay reasons | Human-readable explanation of likely delay factors |
-
-## Viva Points
-
-- Pandas is used for reading and cleaning data.
-- Matplotlib is used for plotting the graph.
-- Scikit-learn is used for train-test split, Linear Regression, and MAE.
-- The model learns the relationship between delivery conditions and delivery time.
-- MAE is easy to explain because it is measured in minutes.
-- Rule-based logic is added after prediction to make the output understandable.
-- The graph helps show how distance affects delivery time.
+The prediction output includes estimated delivery time, expected range, delay risk, difficulty level, delivery category, and delay reasons.
