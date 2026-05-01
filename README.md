@@ -21,7 +21,7 @@ This project predicts food delivery time using distance, traffic, weather, time 
 | `Food_Delivery_Times.csv` | Original raw dataset |
 | `cleaned_delivery_data.csv` | Cleaned dataset used by the notebook |
 | `kaggle_distance_vs_delivery_time.png` | Saved visualization output |
-| `CODE_EXPLANATION.md` | Block-by-block explanation for viva preparation |
+| `CODE_EXPLANATION.md` | Block-by-block code explanation |
 | `requirements.txt` | Python libraries needed to run the project |
 
 Local environment files such as `.venv/`, `.DS_Store`, `__pycache__/`, `.ipynb_checkpoints/`, and generated notebook logs are ignored with `.gitignore`.
